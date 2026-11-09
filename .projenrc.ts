@@ -7,6 +7,7 @@ const project = new awscdk.AwsCdkConstructLibrary({
   cdkVersion: '2.225.0',
   constructsVersion: '10.5.1',
   defaultReleaseBranch: 'main',
+  depsUpgrade: false,
   jsiiVersion: '5.9.36',
   name: 'tailscale-lambda-extension',
   packageManager: javascript.NodePackageManager.NPM,
