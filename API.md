@@ -4,6 +4,8 @@
 
 ### TailscaleLambdaExtension <a name="TailscaleLambdaExtension" id="tailscale-lambda-extension.TailscaleLambdaExtension"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
 A Lambda Layer that contains the Tailscale extension.
 
 It starts the Tailscale daemon and connects to the Tailscale

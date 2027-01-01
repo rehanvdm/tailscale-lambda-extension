@@ -1,4 +1,5 @@
 import { awscdk, javascript } from 'projen';
+import { PullRequestLintTrigger } from 'projen/lib/github';
 import { ArrowParens, TrailingComma } from 'projen/lib/javascript';
 
 const project = new awscdk.AwsCdkConstructLibrary({
@@ -8,7 +9,9 @@ const project = new awscdk.AwsCdkConstructLibrary({
   constructsVersion: '10.5.1',
   defaultReleaseBranch: 'main',
   depsUpgrade: false,
-  jsiiVersion: '5.9.36',
+  jsiiVersion: '~7.1.0',
+  // jsii brings its own TypeScript 7 compiler. ts-node, ts-jest and eslint do not support TypeScript 7 yet.
+  typescriptVersion: '~6.0.0',
   name: 'tailscale-lambda-extension',
   packageManager: javascript.NodePackageManager.NPM,
   projenrcTs: true,
@@ -28,6 +31,8 @@ const project = new awscdk.AwsCdkConstructLibrary({
   pullRequestTemplate: false,
   githubOptions: {
     pullRequestLintOptions: {
+      // GitHub blocks the default, pull_request_target, on public repos.
+      trigger: PullRequestLintTrigger.PULL_REQUEST,
       semanticTitleOptions: {
         types: ['feat', 'fix', 'docs', 'ci', 'chore'],
       },
@@ -54,6 +59,6 @@ project.gitignore.addPatterns('*.js');
 project.gitignore.addPatterns('*.d.ts');
 project.gitignore.addPatterns('*.DS_Store');
 
-project.compileTask.exec('cd src/tailscale-extension && find . -name ".DS_Store" -delete && zip -r tailscale-extension.zip * ');
+project.compileTask.exec('cd src/tailscale-extension && find . -name ".DS_Store" -delete && zip -r tailscale-extension.zip extensions');
 project.compileTask.exec('mv src/tailscale-extension/tailscale-extension.zip lib/tailscale-extension.zip');
 project.synth();
